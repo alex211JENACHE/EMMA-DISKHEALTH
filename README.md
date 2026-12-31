@@ -1,5 +1,9 @@
 # EMMA DiskHealth 1.2
 
+[Code signing policy](SIGNING.md) · [Windows build](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/actions/workflows/windows.yml)
+
+Windows x64 utility for local HDD and NVMe health, temperature, storage and SMART monitoring. The current downloads are unsigned. To uninstall, exit via the tray and use Windows Settings → Apps.
+
 [**Descarcă installerul Windows x64**](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases/latest/download/EMMA-DiskHealth-Setup.exe) · [Versiune portabilă](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases/latest/download/EMMA-DiskHealth.exe) · [Releases](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases)
 
 ## Funcții noi
@@ -33,4 +37,5 @@ Pe Windows x64 cu .NET Framework 4.8, rulează din PowerShell:
     .\build.ps1
 
 Scriptul produce aplicația și installerul în bin și testează decodarea SMART cu date simulate. Pictograma este deja inclusă. Pentru regenerare, rulează scriptul Python din assets dintr-un director care conține subdirectorul work.
+
 

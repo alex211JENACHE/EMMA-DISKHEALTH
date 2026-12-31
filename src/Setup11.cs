@@ -31,7 +31,7 @@ class Setup{
  Directory.CreateDirectory(dir);Extract(app);
  string setup=Path.Combine(dir,"Setup.exe");if(!String.Equals(Application.ExecutablePath,setup,StringComparison.OrdinalIgnoreCase))File.Copy(Application.ExecutablePath,setup,true);
  using(var k=Registry.CurrentUser.CreateSubKey(key)){
- k.SetValue("DisplayName",title);k.SetValue("DisplayVersion","1.2");k.SetValue("DisplayIcon",app);k.SetValue("UninstallString","\""+setup+"\" /remove");}
+ k.SetValue("DisplayName",title);k.SetValue("DisplayVersion","1.2.1");k.SetValue("DisplayIcon",app);k.SetValue("UninstallString","\""+setup+"\" /remove");}
  Links(false);if(update)return;
  if(MessageBox.Show("Instalare finalizată. Deschizi aplicația în modul administrator pentru citirea SMART a HDD-urilor?\n\nAlege Nu pentru pornire normală.",title,MessageBoxButtons.YesNo)==DialogResult.Yes){
  try{Process.Start(new ProcessStartInfo(app){UseShellExecute=true,Verb="runas"});return;}catch(System.ComponentModel.Win32Exception){}
@@ -39,5 +39,6 @@ class Setup{
  Process.Start(app);
  }catch(Exception e){if(args.Length>0){Environment.ExitCode=1;return;}MessageBox.Show(e.Message,title,MessageBoxButtons.OK,MessageBoxIcon.Error);}
  }}
+
 
 

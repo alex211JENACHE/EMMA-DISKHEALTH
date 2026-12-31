@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 class Disk {
- public int id,temp=-1,life=-1; public double size,used,free; public string name,type,bus,vol="",state="Necunoscut",detail="",hours="—",writes="—",reads="—"; public bool warn;
+ public int id,temp=-1,life=-1; public double size,used,free; public string key,name,type,bus,vol="",state="Necunoscut",detail="",hours="—",writes="—",reads="—"; public bool warn;
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern SafeFileHandle CreateFile(string path,uint access,int share,IntPtr security,int mode,int flags,IntPtr template);
  [DllImport("kernel32.dll")] static extern bool DeviceIoControl(SafeFileHandle h,uint code,byte[] input,int n,[Out] byte[] output,int len,out int count,IntPtr ov);
  static void Put(byte[] b,int i,int v){BitConverter.GetBytes(v).CopyTo(b,i);}
@@ -67,7 +67,7 @@ class Disk {
  var list=new List<Disk>();
  using(var rows=Query("PhysicalDisk"))foreach(ManagementObject r in rows)using(r){
  Disk d=new Disk();if(!int.TryParse(""+r["DeviceId"],out d.id))continue;
- d.name=(""+r["FriendlyName"]).Trim();d.size=Convert.ToDouble(r["Size"]);if(d.size<=0)continue;
+ d.name=(""+r["FriendlyName"]).Trim();using(var sha=System.Security.Cryptography.SHA256.Create())d.key="History-"+BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(d.name+"|"+(r["UniqueId"]??d.id)))).Replace("-","");d.size=Convert.ToDouble(r["Size"]);if(d.size<=0)continue;
  int bus=Convert.ToInt32(r["BusType"]);d.bus=bus==17?"NVMe":bus==11?"SATA":bus==7?"USB":bus==3?"ATA":"Altele";
  int m=Convert.ToInt32(r["MediaType"]);d.type=m==3?"HDD":m==4?"SSD":"Disc";
  string s=""+r["HealthStatus"];d.state=s=="0"?"Bună":s=="1"?"Atenție":s=="2"?"Critică":"Necunoscut";d.warn=s=="1"||s=="2";
@@ -82,5 +82,6 @@ class Disk {
  }
  public override string ToString(){return id+" "+name+" "+type+" "+bus+" "+vol+" "+TB(size)+"  liber "+TB(free)+" "+state+" "+temp+" C "+life+"% "+hours+" "+writes+" "+detail;}
 }
+
 
 

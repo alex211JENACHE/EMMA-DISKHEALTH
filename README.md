@@ -1,5 +1,14 @@
-# EMMA DiskHealth
+# EMMA DiskHealth 1.2
 
+[**Descarcă installerul Windows x64**](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases/latest/download/EMMA-DiskHealth-Setup.exe) · [Versiune portabilă](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases/latest/download/EMMA-DiskHealth.exe) · [Releases](https://github.com/alex211JENACHE/EMMA-DISKHEALTH/releases)
+
+## Funcții noi
+
+Din **Meniu • Istoric** poți schimba limba (română / engleză), tema, exporta un raport TXT și activa pornirea în zona de notificări. Minimizează pentru a ascunde fereastra. Dublu clic pe pictogramă pentru a o redeschide. Pornirea cu Windows este opțională, fără privilegii administrative.
+
+Selectează un disc și deschide istoricul pentru ultimele 30 de zile. Fiecare zi păstrează temperatura maximă observată și ultima estimare disponibilă de sănătate. Datele încep la prima rulare. Înregistrările sunt locale, în HKCU\Software\EMMA DiskHealth, sub chei derivate din identificatorul discului. Sunt limitate la 30 de zile pentru discurile actualizate. Istoricul rămâne după dezinstalare. Rapoartele exportate pot conține modele și litere de volume.
+
+Aplicația solicită notificări Windows când scade scorul, apar avertizări SMART, sănătatea ajunge la 10% sau temperatura atinge 50 °C pentru HDD și 70 °C pentru celelalte unități. Aceste praguri sunt orientative. Vizibilitatea alertelor depinde de setările Windows.
 ![EMMA DiskHealth](assets/icon.png)
 
 Monitor local pentru HDD SATA și SSD NVMe, cu interfață în română pentru Windows x64.
@@ -24,3 +33,4 @@ Pe Windows x64 cu .NET Framework 4.8, rulează din PowerShell:
     .\build.ps1
 
 Scriptul produce aplicația și installerul în bin și testează decodarea SMART cu date simulate. Pictograma este deja inclusă. Pentru regenerare, rulează scriptul Python din assets dintr-un director care conține subdirectorul work.
+
